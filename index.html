@@ -1,14 +1,122 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jogo da Velha Modificado</title>
-    <script type="module" crossorigin src="./assets/index-BEkay12_.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-HOzUZBOs.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Curling 3D no navegador: contra o computador, a dois no mesmo PC ou online." />
+  <meta name="theme-color" content="#0b1626" />
+  <link rel="icon" type="image/svg+xml" href="./icone.svg" />
+  <title>Tic-Tac-Curling</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BNP646B0LJ"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BNP646B0LJ',{page_location:location.origin+location.pathname});</script>
+  <script type="module" crossorigin src="./assets/index-BIro_PGD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cblk4vLG.css">
+</head>
+<body class="no-menu">
+  <canvas id="cena" aria-label="Pista de curling em 3D"></canvas>
+  <canvas id="mapa" aria-label="Vista de cima da casa"></canvas>
+
+  <header id="placar" hidden>
+    <table><tbody></tbody></table>
+    <p id="vez" aria-live="polite"></p>
+  </header>
+
+  <div id="canto" hidden>
+    <button id="b-topo" title="Alternar vista de cima (C)">Vista de cima</button>
+    <button id="b-pausa" title="Menu da partida (Esc)">Menu</button>
+  </div>
+
+  <div id="aviso" role="status"></div>
+
+  <div id="controles" hidden>
+    <div id="giro" role="group" aria-label="Giro da pedra">
+      <button data-giro="-1">↺ Esquerda</button><button data-giro="1">Direita ↻</button>
+    </div>
+    <div id="medidor"><i id="nivel"></i></div>
+    <button id="b-lancar" class="forte">Segure para dar força</button>
+    <p class="dica">Arraste ou use ← → para mirar · Q/E escolhe o giro · segure Espaço e solte para lançar</p>
+  </div>
+
+  <div id="varricao" hidden>
+    <button id="b-varrer" class="forte">Varrer <kbd>Espaço</kbd></button>
+    <button id="b-varrer-rival">Rival varre <kbd>Enter</kbd></button>
+  </div>
+
+  <main id="menu" class="painel">
+    <button id="logo" aria-label="Tic-Tac-Curling"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1f63c6"/><circle cx="32" cy="32" r="21" fill="#f3f8fb"/><circle cx="32" cy="32" r="11" fill="#d3222e"/><path id="logo-velha" d="M25 14v36M39 14v36M14 25h36M14 39h36" stroke="#15283a" stroke-width="3" fill="none"/></svg></button>
+    <h1>Tic-Tac-<b>Curling</b></h1>
+
+    <section id="tela-inicio">
+      <div id="modos" role="group" aria-label="Modo de jogo" hidden>
+        <button data-modo="curling">Curling</button><button data-modo="velha">Jogo da velha</button>
+      </div>
+      <button class="forte" data-ir="bot">Contra o computador</button>
+      <button data-acao="local">Dois jogadores neste PC</button>
+      <button data-ir="online">Online com um amigo</button>
+      <div class="linha"><button data-ir="ajuda" class="leve">Como jogar</button><button data-ir="opcoes" class="leve">Opções</button></div>
+    </section>
+
+    <section id="tela-bot" hidden>
+      <h2>Contra o computador</h2>
+      <button data-bot="facil">Fácil</button><button data-bot="medio" class="forte">Médio</button><button data-bot="dificil">Difícil</button>
+      <button data-ir="inicio" class="leve">Voltar</button>
+    </section>
+
+    <section id="tela-online" hidden>
+      <h2>Online</h2>
+      <label>Seu nome <input id="nome" maxlength="14" autocomplete="nickname" /></label>
+      <button id="b-criar" class="forte">Criar sala</button>
+      <form id="f-entrar"><input id="codigo" maxlength="5" placeholder="Código" aria-label="Código da sala" autocomplete="off" autocapitalize="characters" spellcheck="false" /><button>Entrar</button></form>
+      <button data-ir="inicio" class="leve">Voltar</button>
+    </section>
+
+    <section id="tela-espera" hidden>
+      <h2 id="espera-titulo"></h2>
+      <p id="espera-codigo"></p>
+      <button id="b-copiar" class="forte">Copiar link do convite</button>
+      <p id="espera-texto"></p>
+      <button id="b-cancelar" class="leve">Cancelar</button>
+    </section>
+
+    <section id="tela-opcoes" hidden>
+      <h2>Opções</h2>
+      <label>Ends por partida <select id="o-ends"><option>2</option><option>4</option><option>6</option><option>8</option><option>10</option></select></label>
+      <label>Ritmo da pedra <select id="o-ritmo"><option value="1">Real</option><option value="2">2×</option><option value="3">3×</option></select></label>
+      <label><input type="checkbox" id="o-prev" /> Mostrar a curva prevista</label>
+      <label><input type="checkbox" id="o-som" /> Som</label>
+      <label><input type="checkbox" id="o-leve" /> Gráficos leves (PC antigo)</label>
+      <button data-ir="inicio" class="leve">Voltar</button>
+    </section>
+
+    <section id="tela-ajuda" hidden>
+      <h2>Como jogar</h2>
+      <ul>
+        <li><b>Objetivo:</b> terminar o end com pedras mais perto do centro que a melhor pedra rival. Cada uma vale um ponto.</li>
+        <li><b>Lançar:</b> aponte a vassoura, escolha o giro (a pedra entorta para esse lado), segure para carregar e solte.</li>
+        <li><b>Varrer:</b> a pedra anda mais e entorta menos. O rival só pode varrer depois da linha do T.</li>
+        <li><b>Martelo (★):</b> é jogar a última pedra do end. Quem pontua entrega o martelo; sem pontos, ele fica.</li>
+        <li><b>Hog line:</b> pedra que não passa da linha vermelha sai, a não ser que tenha batido em outra.</li>
+        <li><b>Guardas:</b> até a 5ª pedra do end, não vale tirar guarda rival de jogo nem da linha central. Se acontecer, tudo volta e a pedra lançada sai.</li>
+        <li><b>Empate:</b> joga-se um end extra.</li>
+      </ul>
+      <button data-ir="inicio" class="leve">Voltar</button>
+    </section>
+  </main>
+
+  <div id="fim" class="painel" hidden>
+    <h2 id="fim-titulo"></h2>
+    <p id="fim-texto"></p>
+    <button id="b-revanche" class="forte">Revanche</button>
+    <button id="b-sair">Voltar ao menu</button>
+  </div>
+
+  <div id="pausa" class="painel" hidden>
+    <h2>Partida</h2>
+    <button id="b-continuar" class="forte">Continuar</button>
+    <button id="b-desistir">Desistir da partida</button>
+    <button id="b-abandonar" class="leve">Sair para o menu</button>
+  </div>
+
+  <div id="carregando">Preparando o gelo…</div>
+</body>
 </html>
