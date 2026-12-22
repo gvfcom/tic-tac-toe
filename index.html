@@ -9,37 +9,51 @@
   <title>Tic-Tac-Curling</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BNP646B0LJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BNP646B0LJ',{page_location:location.origin+location.pathname});</script>
-  <script type="module" crossorigin src="./assets/index-CUJuE8_W.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cblk4vLG.css">
+  <script type="module" crossorigin src="./assets/index-CACWIev9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BmAqEont.css">
 </head>
 <body class="no-menu">
   <canvas id="cena" aria-label="Pista de curling em 3D"></canvas>
   <canvas id="mapa" aria-label="Vista de cima da casa"></canvas>
 
   <header id="placar" hidden>
-    <table><tbody></tbody></table>
-    <p id="vez" aria-live="polite"></p>
+    <div class="time" data-t="0">
+      <b class="nome"></b><i class="martelo" title="Martelo: joga a última pedra do end">Martelo</i>
+      <span class="pedras" aria-hidden="true"></span><strong class="pontos"></strong>
+    </div>
+    <div class="time" data-t="1">
+      <b class="nome"></b><i class="martelo" title="Martelo: joga a última pedra do end">Martelo</i>
+      <span class="pedras" aria-hidden="true"></span><strong class="pontos"></strong>
+    </div>
+    <p id="situacao"></p>
   </header>
+  <div id="faixa" role="status"></div>
 
   <div id="canto" hidden>
     <button id="b-topo" title="Alternar vista de cima (C)">Vista de cima</button>
     <button id="b-pausa" title="Menu da partida (Esc)">Menu</button>
   </div>
 
+  <button id="b-som"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cx" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
+
   <div id="aviso" role="status"></div>
 
   <div id="controles" hidden>
-    <div id="giro" role="group" aria-label="Giro da pedra">
-      <button data-giro="-1">↺ Esquerda</button><button data-giro="1">Direita ↻</button>
+    <div id="giro" role="group" aria-label="Para que lado a pedra faz a curva">
+      <button data-giro="-1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M23 22C23 13 18 8 8 6M13 1.5L7 6l5 5"/></svg>Curva à esquerda<kbd>Q</kbd></button>
+      <button data-giro="1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M9 22C9 13 14 8 24 6M19 1.5L25 6l-5 5"/></svg>Curva à direita<kbd>E</kbd></button>
     </div>
-    <div id="medidor"><i id="nivel"></i></div>
-    <button id="b-lancar" class="forte">Segure para dar força</button>
-    <p class="dica">Arraste ou use ← → para mirar · Q/E escolhe o giro · segure Espaço e solte para lançar</p>
+    <button id="b-lancar">
+      <span id="medidor"><i id="enche"></i><i id="nivel"></i></span>
+      <span id="lancar-texto"><b></b><small></small></span>
+    </button>
+    <p class="dica so-teclado">Mire arrastando ou com <kbd>←</kbd> <kbd>→</kbd> · lance com <kbd>Espaço</kbd></p>
+    <p class="dica so-toque">Arraste o dedo na pista para mirar</p>
   </div>
 
   <div id="varricao" hidden>
-    <button id="b-varrer" class="forte">Varrer <kbd>Espaço</kbd></button>
-    <button id="b-varrer-rival">Rival varre <kbd>Enter</kbd></button>
+    <button id="b-varrer" class="forte">Varrer<kbd>Espaço</kbd></button>
+    <button id="b-varrer-rival">Rival varre<kbd>Enter</kbd></button>
   </div>
 
   <main id="menu" class="painel">
@@ -47,12 +61,11 @@
     <h1>Tic-Tac-<b>Curling</b></h1>
 
     <section id="tela-inicio">
-      <div id="modos" role="group" aria-label="Modo de jogo" hidden>
-        <button data-modo="curling">Curling</button><button data-modo="velha">Jogo da velha</button>
-      </div>
+      <p id="modo-nome"></p>
       <button class="forte" data-ir="bot">Contra o computador</button>
       <button data-acao="local">Dois jogadores neste PC</button>
       <button data-ir="online">Online com um amigo</button>
+      <button id="b-modo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span><b></b><small></small></span></button>
       <div class="linha"><button data-ir="ajuda" class="leve">Como jogar</button><button data-ir="opcoes" class="leve">Opções</button></div>
     </section>
 
@@ -83,7 +96,6 @@
       <label>Ends por partida <select id="o-ends"><option>2</option><option>4</option><option>6</option><option>8</option><option>10</option></select></label>
       <label>Ritmo da pedra <select id="o-ritmo"><option value="1">Real</option><option value="2">2×</option><option value="3">3×</option></select></label>
       <label><input type="checkbox" id="o-prev" /> Mostrar a curva prevista</label>
-      <label><input type="checkbox" id="o-som" /> Som</label>
       <label><input type="checkbox" id="o-leve" /> Gráficos leves (PC antigo)</label>
       <button data-ir="inicio" class="leve">Voltar</button>
     </section>
@@ -92,12 +104,14 @@
       <h2>Como jogar</h2>
       <ul>
         <li><b>Objetivo:</b> terminar o end com pedras mais perto do centro que a melhor pedra rival. Cada uma vale um ponto.</li>
-        <li><b>Lançar:</b> aponte a vassoura, escolha o giro (a pedra entorta para esse lado), segure para carregar e solte.</li>
+        <li><b>Lançar:</b> aponte a mira, escolha para que lado a pedra faz a curva, segure o botão para a força subir e solte na faixa que você quer.</li>
+        <li><b>Mapa:</b> o alvo amarelo é a mira. O tracejado é o caminho da pedra e o círculo no fim é onde ela para.</li>
         <li><b>Varrer:</b> a pedra anda mais e entorta menos. O rival só pode varrer depois da linha do T.</li>
         <li><b>Martelo (★):</b> é jogar a última pedra do end. Quem pontua entrega o martelo; sem pontos, ele fica.</li>
         <li><b>Hog line:</b> pedra que não passa da linha vermelha sai, a não ser que tenha batido em outra.</li>
         <li><b>Guardas:</b> até a 5ª pedra do end, não vale tirar guarda rival de jogo nem da linha central. Se acontecer, tudo volta e a pedra lançada sai.</li>
         <li><b>Empate:</b> joga-se um end extra.</li>
+        <li><b>Tic-Tac-Curling:</b> cada pedra parada num círculo marca a casa. Três em linha vence.</li>
       </ul>
       <button data-ir="inicio" class="leve">Voltar</button>
     </section>
@@ -106,12 +120,14 @@
   <div id="fim" class="painel" hidden>
     <h2 id="fim-titulo"></h2>
     <p id="fim-texto"></p>
+    <table class="ends"></table>
     <button id="b-revanche" class="forte">Revanche</button>
     <button id="b-sair">Voltar ao menu</button>
   </div>
 
   <div id="pausa" class="painel" hidden>
     <h2>Partida</h2>
+    <table class="ends"></table>
     <button id="b-continuar" class="forte">Continuar</button>
     <button id="b-desistir">Desistir da partida</button>
     <button id="b-abandonar" class="leve">Sair para o menu</button>
