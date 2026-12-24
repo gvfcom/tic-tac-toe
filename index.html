@@ -16,8 +16,8 @@
   <title>Curling</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BNP646B0LJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BNP646B0LJ',{page_location:location.origin+location.pathname});</script>
-  <script type="module" crossorigin src="./assets/index--ZIv5S_L.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cvt7as2z.css">
+  <script type="module" crossorigin src="./assets/index-_QgKv0ck.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cry2Tr5K.css">
 </head>
 <body class="no-menu">
   <canvas id="cena" aria-label="Pista de curling em 3D"></canvas>
@@ -33,6 +33,7 @@
       <span class="pedras" aria-hidden="true"></span><strong class="pontos"></strong>
     </div>
     <p id="situacao"></p>
+    <p id="guardados" hidden></p>
     <p id="quem" hidden></p>
     <p id="plateia" hidden></p>
   </header>
@@ -49,7 +50,8 @@
   <div id="aviso" role="status"></div>
 
   <div id="controles" hidden>
-    <button id="b-boneco" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4"/><path d="M16 10v10M4 13h24M16 20l-8 9M16 20l8 9"/></svg><span><b></b><small></small></span><kbd>B</kbd></button>
+    <button id="b-boneco" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4"/><path d="M16 10v10M4 13h24M16 20l-8 9M16 20l8 9"/></svg><span><b></b><small></small></span><kbd>B</kbd><kbd class="so-tv">▲</kbd></button>
+    <div id="poderes" role="group" aria-label="Poderes" hidden></div>
     <div id="giro" role="group" aria-label="Para que lado a pedra faz a curva">
       <button data-giro="-1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M23 22C23 13 18 8 8 6M13 1.5L7 6l5 5"/></svg>Curva à esquerda<kbd>Q</kbd></button>
       <button data-giro="1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M9 22C9 13 14 8 24 6M19 1.5L25 6l-5 5"/></svg>Curva à direita<kbd>E</kbd></button>
@@ -76,6 +78,7 @@
       <div id="modos" class="segmentos" role="group" aria-label="Trocar de modo">
         <button data-modo="curling"><b>Curling</b><small>Regras oficiais</small></button>
         <button data-modo="velha" id="b-modo"><b>Tic-Tac-Curling</b><small>Jogo da velha no gelo</small></button>
+        <button data-modo="funny"><b>Funny</b><small>Caixas e poderes</small></button>
       </div>
       <button id="b-jogar" class="forte"><b>Jogar</b><small>Contra o computador</small></button>
       <div id="niveis" class="segmentos" role="group" aria-label="Dificuldade">
@@ -93,9 +96,25 @@
 
     <section id="tela-tv" hidden>
       <h2>Jogar na TV</h2>
-      <p>A partida aparece na TV e os celulares viram controles. Também dá para jogar só com o controle da TV.</p>
       <button id="b-transmitir" class="forte" hidden>Enviar para o Chromecast</button>
       <p id="tv-aviso" class="nota" hidden></p>
+      <div data-aparelho="ios" hidden>
+        <h3>Mais fácil: espelhe este celular</h3>
+        <ol>
+          <li><span>Abra a Central de Controle e toque em Espelhar Tela.</span></li>
+          <li><span>Escolha a TV. Funciona com Apple TV e TVs com AirPlay.</span></li>
+          <li><span>Volte ao jogo, deite o celular e jogue.</span></li>
+        </ol>
+      </div>
+      <div data-aparelho="android" hidden>
+        <h3>Mais fácil: espelhe este celular</h3>
+        <ol>
+          <li><span>Deslize do alto da tela e toque em Transmitir. Na Samsung, é Smart View.</span></li>
+          <li><span>Escolha a TV ou o Chromecast.</span></li>
+          <li><span>Volte ao jogo, deite o celular e jogue.</span></li>
+        </ol>
+      </div>
+      <h3 id="tv-ou">Ou use os celulares como controle</h3>
       <ol>
         <li><span>No navegador da TV, abra <b id="tv-endereco"></b></span></li>
         <li><span>Aponte a câmera do celular para o código que aparece na TV.</span></li>
@@ -142,7 +161,7 @@
       <h2 id="lobby-titulo">Sala de equipes</h2>
       <p class="codigo"><b id="lobby-codigo"></b><button id="b-lobby-copiar">Copiar link do convite</button></p>
       <label id="lobby-nome" hidden>Seu nome <input id="meu-nome" maxlength="14" autocomplete="nickname" /></label>
-      <div id="lobby-modos" class="segmentos" role="group" aria-label="Trocar de modo" hidden><button data-modo="curling"><b>Curling</b></button><button data-modo="velha"><b>Tic-Tac-Curling</b></button></div>
+      <div id="lobby-modos" class="segmentos" role="group" aria-label="Trocar de modo" hidden><button data-modo="curling"><b>Curling</b></button><button data-modo="velha"><b>Tic-Tac-Curling</b></button><button data-modo="funny"><b>Funny</b></button></div>
       <div id="lobby-times">
         <div class="lado" data-t="0"><h3>Vermelho <small></small></h3><ul></ul><button>Entrar neste time</button></div>
         <div class="lado" data-t="1"><h3>Azul <small></small></h3><ul></ul><button>Entrar neste time</button></div>
@@ -175,9 +194,13 @@
         <li><b>Guardas:</b> até a 5ª pedra do end, não vale tirar guarda rival de jogo nem da linha central. Se acontecer, tudo volta e a pedra lançada sai.</li>
         <li><b>Empate:</b> joga-se um end extra.</li>
         <li><b>Tic-Tac-Curling:</b> cada pedra parada num círculo marca a casa. Três em linha vence.</li>
+        <li><b>Funny:</b> é o Tic-Tac-Curling com caixas surpresa na pista. Passe a pedra por uma caixa para ganhar um poder e use quando quiser, antes de lançar. Cada time guarda até dois.</li>
+        <li><b>Pedra com espinho:</b> gruda em toda pedra que encostar, e o bolo segue junto.</li>
+        <li><b>Pedra de metal:</b> pesa quinze vezes mais. Empurra as outras e quase não sai do lugar. Nem o boneco derruba.</li>
+        <li><b>Rampa:</b> a pedra voa por cima da primeira fila. A rampa fica na pista no lance seguinte do rival.</li>
         <li><b>Replays:</b> no fim da partida, ou no menu dela, reveja as jogadas por outras câmeras e em câmera lenta, grave um vídeo e compartilhe.</li>
         <li><b>Equipes:</b> online, até 4 por time. No curling cada um lança suas pedras seguidas; no Tic-Tac-Curling a vez passa a cada pedra. Quem não lança varre.</li>
-        <li><b>Na TV:</b> abra o jogo no navegador da TV ou envie pelo Chromecast. Cada celular que ler o código vira um controle. No controle da TV, as setas miram e o OK lança.</li>
+        <li><b>Na TV:</b> espelhe o celular, abra o jogo no navegador da TV ou envie pelo Chromecast. Cada celular que ler o código vira um controle. No controle da TV, as setas miram e o OK lança.</li>
         <li><b>Boneco:</b> no Tic-Tac-Curling, se o rival está a uma casa de vencer, você pode lançar o próprio boneco no lugar da pedra, uma vez por partida. Ele derruba as duas primeiras pedras que tocar, até as suas. O rival defende varrendo quando ele chega perto: se encher a barra a tempo, só uma cai. Varrer cedo demais acaba com o fôlego.</li>
       </ul>
       <button data-ir="inicio" class="leve">Voltar</button>
