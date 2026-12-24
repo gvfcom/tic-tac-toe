@@ -9,8 +9,8 @@
   <title>Tic-Tac-Curling</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BNP646B0LJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BNP646B0LJ',{page_location:location.origin+location.pathname});</script>
-  <script type="module" crossorigin src="./assets/index-s81m3FwT.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BR46o3Wq.css">
+  <script type="module" crossorigin src="./assets/index-CtHJtOke.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-AXNQKv4_.css">
 </head>
 <body class="no-menu">
   <canvas id="cena" aria-label="Pista de curling em 3D"></canvas>
@@ -39,6 +39,7 @@
   <div id="aviso" role="status"></div>
 
   <div id="controles" hidden>
+    <button id="b-boneco" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4"/><path d="M16 10v10M4 13h24M16 20l-8 9M16 20l8 9"/></svg><span><b></b><small></small></span><kbd>B</kbd></button>
     <div id="giro" role="group" aria-label="Para que lado a pedra faz a curva">
       <button data-giro="-1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M23 22C23 13 18 8 8 6M13 1.5L7 6l5 5"/></svg>Curva à esquerda<kbd>Q</kbd></button>
       <button data-giro="1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M9 22C9 13 14 8 24 6M19 1.5L25 6l-5 5"/></svg>Curva à direita<kbd>E</kbd></button>
@@ -52,6 +53,7 @@
   </div>
 
   <div id="varricao" hidden>
+    <div id="defesa" hidden><b id="defesa-texto"></b><p><span>Defesa</span><i><i id="defesa-barra"></i></i></p><p><span>Fôlego</span><i><i id="folego-barra"></i></i></p></div>
     <button id="b-varrer" class="forte">Varrer<kbd>Espaço</kbd></button>
     <button id="b-varrer-rival">Rival varre<kbd>Enter</kbd></button>
   </div>
@@ -112,6 +114,7 @@
         <li><b>Guardas:</b> até a 5ª pedra do end, não vale tirar guarda rival de jogo nem da linha central. Se acontecer, tudo volta e a pedra lançada sai.</li>
         <li><b>Empate:</b> joga-se um end extra.</li>
         <li><b>Tic-Tac-Curling:</b> cada pedra parada num círculo marca a casa. Três em linha vence.</li>
+        <li><b>Boneco:</b> no Tic-Tac-Curling, se o rival está a uma casa de vencer, você pode lançar o próprio boneco no lugar da pedra, uma vez por partida. Ele derruba as duas primeiras pedras que tocar, até as suas. O rival defende varrendo quando ele chega perto: se encher a barra a tempo, só uma cai. Varrer cedo demais acaba com o fôlego.</li>
       </ul>
       <button data-ir="inicio" class="leve">Voltar</button>
     </section>
