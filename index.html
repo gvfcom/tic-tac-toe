@@ -6,11 +6,11 @@
   <meta name="description" content="Curling 3D no navegador: contra o computador, a dois no mesmo PC ou online." />
   <meta name="theme-color" content="#0b1626" />
   <link rel="icon" type="image/svg+xml" href="./icone.svg" />
-  <title>Tic-Tac-Curling</title>
+  <title>Curling</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BNP646B0LJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BNP646B0LJ',{page_location:location.origin+location.pathname});</script>
-  <script type="module" crossorigin src="./assets/index-CtHJtOke.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-AXNQKv4_.css">
+  <script type="module" crossorigin src="./assets/index-DF0powzR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-wxNxqOtz.css">
 </head>
 <body class="no-menu">
   <canvas id="cena" aria-label="Pista de curling em 3D"></canvas>
@@ -27,6 +27,7 @@
     </div>
     <p id="situacao"></p>
   </header>
+  <div id="jogada" role="status"><b></b><span></span></div>
   <div id="faixa"><b role="status"></b><div id="propaganda"><small>Publicidade</small><span></span></div></div>
 
   <div id="canto" hidden>
@@ -55,30 +56,31 @@
   <div id="varricao" hidden>
     <div id="defesa" hidden><b id="defesa-texto"></b><p><span>Defesa</span><i><i id="defesa-barra"></i></i></p><p><span>Fôlego</span><i><i id="folego-barra"></i></i></p></div>
     <button id="b-varrer" class="forte">Varrer<kbd>Espaço</kbd></button>
-    <button id="b-varrer-rival">Rival varre<kbd>Enter</kbd></button>
+    <button id="b-varrer-rival">Varrer a pedra rival<kbd>Enter</kbd></button>
   </div>
 
   <main id="menu" class="painel">
-    <button id="logo" aria-label="Tic-Tac-Curling"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1f63c6"/><circle cx="32" cy="32" r="21" fill="#f3f8fb"/><circle cx="32" cy="32" r="11" fill="#d3222e"/><path id="logo-velha" d="M25 14v36M39 14v36M14 25h36M14 39h36" stroke="#15283a" stroke-width="3" fill="none"/></svg></button>
-    <h1>Tic-Tac-<b>Curling</b></h1>
+    <header><span id="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1f63c6"/><circle cx="32" cy="32" r="21" fill="#f3f8fb"/><circle cx="32" cy="32" r="11" fill="#d3222e"/><path id="logo-velha" d="M25 14v36M39 14v36M14 25h36M14 39h36" stroke="#15283a" stroke-width="3" fill="none"/></svg></span><h1 id="titulo"><b>Curling</b></h1></header>
 
     <section id="tela-inicio">
-      <p id="modo-nome"></p>
-      <button class="forte" data-ir="bot">Contra o computador</button>
-      <button data-acao="local">Dois jogadores neste aparelho</button>
-      <button data-ir="online">Online com um amigo</button>
-      <button id="b-modo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span><b></b><small></small></span></button>
-      <div class="linha"><button data-ir="ajuda" class="leve">Como jogar</button><button data-ir="opcoes" class="leve">Opções</button></div>
-    </section>
-
-    <section id="tela-bot" hidden>
-      <h2>Contra o computador</h2>
-      <button data-bot="facil">Fácil</button><button data-bot="medio" class="forte">Médio</button><button data-bot="dificil">Difícil</button>
-      <button data-ir="inicio" class="leve">Voltar</button>
+      <div id="modos" class="segmentos" role="group" aria-label="Trocar de modo">
+        <button data-modo="curling"><b>Curling</b><small>Regras oficiais</small></button>
+        <button data-modo="velha" id="b-modo"><b>Tic-Tac-Curling</b><small>Jogo da velha no gelo</small></button>
+      </div>
+      <button id="b-jogar" class="forte"><b>Jogar</b><small>Contra o computador</small></button>
+      <div id="niveis" class="segmentos" role="group" aria-label="Dificuldade">
+        <button data-bot="facil">Fácil</button><button data-bot="medio">Médio</button><button data-bot="dificil">Difícil</button>
+      </div>
+      <div class="par">
+        <button data-ir="online"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.8a5.6 5.6 0 0 1 8 0M12 19.4h.01M2.2 9a14 14 0 0 1 19.6 0"/></svg><span>Online com um amigo<i class="beta">Beta</i></span></button>
+        <button data-acao="local"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7.5" r="3.3"/><circle cx="17" cy="8.5" r="2.7"/><path d="M2 20c0-4 2.6-6.2 6-6.2s6 2.2 6 6.2M16.6 14c3 0 5.2 1.8 5.4 5.2"/></svg>Dois jogadores neste aparelho</button>
+      </div>
+      <nav><button data-ir="ajuda" class="leve">Como jogar</button><button data-ir="opcoes" class="leve">Opções</button><button id="b-lingua" class="leve">English</button></nav>
     </section>
 
     <section id="tela-online" hidden>
-      <h2>Online</h2>
+      <h2>Online<i class="beta">Beta</i></h2>
+      <p class="nota">O modo online está em teste. Alguma coisa ainda pode falhar.</p>
       <label>Seu nome <input id="nome" maxlength="14" autocomplete="nickname" /></label>
       <button id="b-criar" class="forte">Criar sala</button>
       <form id="f-entrar"><input id="codigo" maxlength="5" placeholder="Código" aria-label="Código da sala" autocomplete="off" autocapitalize="characters" spellcheck="false" /><button>Entrar</button></form>
@@ -109,11 +111,12 @@
         <li><b>Lançar:</b> aponte a mira, escolha para que lado a pedra faz a curva, segure o botão para a força subir e solte na faixa que você quer.</li>
         <li><b>Mapa:</b> o alvo amarelo é a mira. O tracejado é o caminho da pedra e o círculo no fim é onde ela para.</li>
         <li><b>Varrer:</b> a pedra anda mais e entorta menos. O rival só pode varrer depois da linha do T.</li>
-        <li><b>Martelo (★):</b> é jogar a última pedra do end. Quem pontua entrega o martelo; sem pontos, ele fica.</li>
+        <li><b>Martelo:</b> é jogar a última pedra do end. Quem pontua entrega o martelo; sem pontos, ele fica.</li>
         <li><b>Hog line:</b> pedra que não passa da linha vermelha sai, a não ser que tenha batido em outra.</li>
         <li><b>Guardas:</b> até a 5ª pedra do end, não vale tirar guarda rival de jogo nem da linha central. Se acontecer, tudo volta e a pedra lançada sai.</li>
         <li><b>Empate:</b> joga-se um end extra.</li>
         <li><b>Tic-Tac-Curling:</b> cada pedra parada num círculo marca a casa. Três em linha vence.</li>
+        <li><b>Replays:</b> no fim da partida, ou no menu dela, reveja as jogadas por outras câmeras e em câmera lenta, grave um vídeo e compartilhe.</li>
         <li><b>Boneco:</b> no Tic-Tac-Curling, se o rival está a uma casa de vencer, você pode lançar o próprio boneco no lugar da pedra, uma vez por partida. Ele derruba as duas primeiras pedras que tocar, até as suas. O rival defende varrendo quando ele chega perto: se encher a barra a tempo, só uma cai. Varrer cedo demais acaba com o fôlego.</li>
       </ul>
       <button data-ir="inicio" class="leve">Voltar</button>
@@ -125,6 +128,7 @@
     <p id="fim-texto"></p>
     <table class="ends"></table>
     <button id="b-revanche" class="forte">Revanche</button>
+    <div id="rever" class="linha"><button id="b-melhores">Ver melhores jogadas</button><button id="b-escolher">Escolher jogada</button></div>
     <button id="b-sair">Voltar ao menu</button>
   </div>
 
@@ -132,8 +136,47 @@
     <h2>Partida</h2>
     <table class="ends"></table>
     <button id="b-continuar" class="forte">Continuar</button>
+    <button id="b-rever">Rever jogadas</button>
     <button id="b-desistir">Desistir da partida</button>
     <button id="b-abandonar" class="leve">Sair para o menu</button>
+  </div>
+
+  <div id="jogadas" class="painel" hidden>
+    <h2>Escolha a jogada</h2>
+    <p><b>★</b> marca os destaques da partida.</p>
+    <ol id="jogadas-lista"></ol>
+    <button id="jogadas-voltar" class="leve">Voltar</button>
+  </div>
+
+  <div id="replay" hidden>
+    <div id="r-tela"></div>
+    <div id="r-topo"><p><small id="replay-conta"></small><b id="replay-titulo"></b></p><button id="r-fechar">Fechar<kbd>Esc</kbd></button></div>
+    <div id="r-gravando" role="status"><b id="gravando-texto"></b><button id="r-cancelar">Cancelar</button></div>
+    <div id="r-controles">
+      <input id="r-barra" type="range" min="0" max="1" step="0.01" value="0" aria-label="Posição na jogada" />
+      <div id="r-botoes">
+        <button id="r-anterior" aria-label="Jogada anterior" title="Jogada anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M19 5L9 12l10 7z"/></svg><kbd>P</kbd></button>
+        <button id="r-inicio" aria-label="Recomeçar" title="Recomeçar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="traco" d="M5 12a7 7 0 1 0 2.2-5.1M7.5 3v4.4h4.4"/></svg><kbd>R</kbd></button>
+        <button id="r-tocar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tocar" d="M8 5l11 7-11 7z"/><path class="pausar" d="M8.5 5v14M15.5 5v14"/></svg><kbd>Espaço</kbd></button>
+        <button id="r-proxima" aria-label="Próxima jogada" title="Próxima jogada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5v14M5 5l10 7-10 7z"/></svg><kbd>N</kbd></button>
+      </div>
+      <div id="r-vel" class="opcoes" role="group" aria-label="Velocidade"><button data-vel="0.25">0.25x</button><button data-vel="0.5">0.5x</button><button data-vel="1">1x</button></div>
+      <div id="r-cam" class="opcoes" role="group" aria-label="Câmera"><button data-cam="seguir">Pedra</button><button data-cam="cima">De cima</button><button data-cam="casa">Casa</button><button data-cam="lado">Lateral</button></div>
+      <button id="r-gravar">Gravar vídeo</button>
+    </div>
+  </div>
+
+  <div id="video" class="painel" hidden>
+    <h2>Vídeo pronto</h2>
+    <video id="video-tela" controls playsinline autoplay muted loop></video>
+    <button id="b-compartilhar" class="forte">Compartilhar</button>
+    <a id="b-baixar" class="botao">Baixar vídeo</a>
+    <div id="redes">
+      <p>Estes links levam só o texto e o endereço do jogo. Baixe o vídeo e anexe você mesmo na publicação.</p>
+      <div><a id="l-whatsapp" class="botao" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="l-x" class="botao" target="_blank" rel="noopener noreferrer">X</a><a id="l-facebook" class="botao" target="_blank" rel="noopener noreferrer">Facebook</a></div>
+    </div>
+    <p id="video-nota" role="status"></p>
+    <button id="video-voltar" class="leve">Voltar</button>
   </div>
 
   <div id="carregando">Preparando o gelo…</div>
