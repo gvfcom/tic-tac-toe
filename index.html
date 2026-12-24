@@ -9,8 +9,8 @@
   <title>Curling</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BNP646B0LJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BNP646B0LJ',{page_location:location.origin+location.pathname});</script>
-  <script type="module" crossorigin src="./assets/index-DUe4Ngx_.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Zt2sFUyh.css">
+  <script type="module" crossorigin src="./assets/index-BYkmSntl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DIwnil_T.css">
 </head>
 <body class="no-menu">
   <canvas id="cena" aria-label="Pista de curling em 3D"></canvas>
@@ -26,6 +26,8 @@
       <span class="pedras" aria-hidden="true"></span><strong class="pontos"></strong>
     </div>
     <p id="situacao"></p>
+    <p id="quem" hidden></p>
+    <p id="plateia" hidden></p>
   </header>
   <div id="jogada" role="status"><b></b><span></span></div>
   <div id="faixa"><b role="status"></b><div id="propaganda"><small>Publicidade</small><span></span></div></div>
@@ -83,8 +85,12 @@
       <h2>Online<i class="beta">Beta</i></h2>
       <p class="nota">O modo online está em teste. Alguma coisa ainda pode falhar.</p>
       <label>Seu nome <input id="nome" maxlength="14" autocomplete="nickname" /></label>
+      <fieldset id="formato"><legend>Tipo de sala</legend>
+        <label><input type="radio" name="formato" checked /><span><b>1 contra 1</b><small>Começa quando seu amigo entrar</small></span></label>
+        <label><input type="radio" name="formato" id="f-equipes" /><span><b>Equipes</b><small>Até 4 por time: lançam e varrem em rodízio</small></span></label>
+      </fieldset>
       <button id="b-criar" class="forte">Criar sala</button>
-      <form id="f-entrar"><input id="codigo" maxlength="5" placeholder="Código" aria-label="Código da sala" autocomplete="off" autocapitalize="characters" spellcheck="false" /><button>Entrar</button></form>
+      <form id="f-entrar"><input id="codigo" maxlength="5" placeholder="Código" aria-label="Código da sala" autocomplete="off" autocapitalize="characters" spellcheck="false" /><button>Entrar</button><button id="b-assistir" class="leve">Só assistir</button></form>
       <button data-ir="inicio" class="leve">Voltar</button>
     </section>
 
@@ -94,6 +100,19 @@
       <button id="b-copiar" class="forte">Copiar link do convite</button>
       <p id="espera-texto"></p>
       <button id="b-cancelar" class="leve">Cancelar</button>
+    </section>
+
+    <section id="tela-lobby" hidden>
+      <h2>Sala de equipes</h2>
+      <p class="codigo"><b id="lobby-codigo"></b><button id="b-lobby-copiar">Copiar link do convite</button></p>
+      <div id="lobby-times">
+        <div class="lado" data-t="0"><h3>Vermelho <small></small></h3><ul></ul><button>Entrar neste time</button></div>
+        <div class="lado" data-t="1"><h3>Azul <small></small></h3><ul></ul><button>Entrar neste time</button></div>
+        <div class="lado"><h3>Plateia <small></small></h3><ul></ul><button>Só assistir</button></div>
+      </div>
+      <p id="lobby-texto"></p>
+      <button id="b-comecar" class="forte">Começar</button>
+      <button id="b-lobby-sair" class="leve">Sair da sala</button>
     </section>
 
     <section id="tela-opcoes" hidden>
@@ -119,6 +138,7 @@
         <li><b>Empate:</b> joga-se um end extra.</li>
         <li><b>Tic-Tac-Curling:</b> cada pedra parada num círculo marca a casa. Três em linha vence.</li>
         <li><b>Replays:</b> no fim da partida, ou no menu dela, reveja as jogadas por outras câmeras e em câmera lenta, grave um vídeo e compartilhe.</li>
+        <li><b>Equipes:</b> online, até 4 por time. No curling cada um lança suas pedras seguidas; no Tic-Tac-Curling a vez passa a cada pedra. Quem não lança varre.</li>
         <li><b>Boneco:</b> no Tic-Tac-Curling, se o rival está a uma casa de vencer, você pode lançar o próprio boneco no lugar da pedra, uma vez por partida. Ele derruba as duas primeiras pedras que tocar, até as suas. O rival defende varrendo quando ele chega perto: se encher a barra a tempo, só uma cai. Varrer cedo demais acaba com o fôlego.</li>
       </ul>
       <button data-ir="inicio" class="leve">Voltar</button>
@@ -139,6 +159,7 @@
     <table class="ends"></table>
     <button id="b-continuar" class="forte">Continuar</button>
     <button id="b-rever">Rever jogadas</button>
+    <button id="b-convidar" hidden>Copiar link para assistir</button>
     <button id="b-desistir">Desistir da partida</button>
     <button id="b-abandonar" class="leve">Sair para o menu</button>
   </div>
