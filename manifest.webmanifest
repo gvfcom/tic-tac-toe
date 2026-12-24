@@ -1,0 +1,13 @@
+{
+  "id": "./", "name": "Curling", "short_name": "Curling", "lang": "pt-BR",
+  "description": "Curling 3D: contra o computador, online com amigos ou na TV com os celulares de controle.",
+  "start_url": "./?app=1", "scope": "./", "display": "standalone", "orientation": "any",
+  "background_color": "#0b1626", "theme_color": "#0b1626", "categories": ["games", "sports"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/recorte-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icones/recorte-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "Jogar na TV", "url": "./?tv", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192" }] }]
+}

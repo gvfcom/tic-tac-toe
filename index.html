@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="Curling 3D no navegador: contra o computador, a dois no mesmo PC ou online." />
   <meta name="theme-color" content="#0b1626" />
-  <link rel="icon" type="image/svg+xml" href="./icone.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="./icones/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icones/icone-192.png" />
+  <link rel="apple-touch-icon" href="./icones/apple-180.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Curling" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <title>Curling</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BNP646B0LJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BNP646B0LJ',{page_location:location.origin+location.pathname});</script>
-  <script type="module" crossorigin src="./assets/index-BKEV9sex.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Q4ld8fqv.css">
+  <script type="module" crossorigin src="./assets/index--ZIv5S_L.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cvt7as2z.css">
 </head>
 <body class="no-menu">
   <canvas id="cena" aria-label="Pista de curling em 3D"></canvas>
@@ -52,6 +59,7 @@
       <span id="lancar-texto"><b></b><small></small></span>
     </button>
     <p class="dica so-teclado">Mire arrastando ou com <kbd>←</kbd> <kbd>→</kbd> · lance com <kbd>Espaço</kbd></p>
+    <p class="dica so-tv">◀ ▶ mira · ▲ ▼ lado da curva · OK carrega a força · OK de novo lança</p>
     <p class="dica so-toque">Arraste o dedo na pista para mirar</p>
   </div>
 
@@ -78,7 +86,34 @@
         <button data-ir="online"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.8a5.6 5.6 0 0 1 8 0M12 19.4h.01M2.2 9a14 14 0 0 1 19.6 0"/></svg><span>Online com um amigo<i class="beta">Beta</i></span></button>
         <button data-acao="local"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7.5" r="3.3"/><circle cx="17" cy="8.5" r="2.7"/><path d="M2 20c0-4 2.6-6.2 6-6.2s6 2.2 6 6.2M16.6 14c3 0 5.2 1.8 5.4 5.2"/></svg>Dois jogadores neste aparelho</button>
       </div>
+      <button id="b-tv" data-ir="tv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8"/></svg>Jogar na TV</button>
+      <button id="b-instalar" class="leve" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg>Instalar aplicativo</button>
       <nav><button data-ir="ajuda" class="leve">Como jogar</button><button data-ir="opcoes" class="leve">Opções</button><button id="b-lingua" class="leve">English</button></nav>
+    </section>
+
+    <section id="tela-tv" hidden>
+      <h2>Jogar na TV</h2>
+      <p>A partida aparece na TV e os celulares viram controles. Também dá para jogar só com o controle da TV.</p>
+      <button id="b-transmitir" class="forte" hidden>Enviar para o Chromecast</button>
+      <p id="tv-aviso" class="nota" hidden></p>
+      <ol>
+        <li><span>No navegador da TV, abra <b id="tv-endereco"></b></span></li>
+        <li><span>Aponte a câmera do celular para o código que aparece na TV.</span></li>
+        <li><span>Escolha o time e comece. Time vazio é do computador.</span></li>
+      </ol>
+      <button id="b-esta-tela">Usar esta tela como TV</button>
+      <button data-ir="inicio" class="leve">Voltar</button>
+    </section>
+
+    <section id="tela-instalar" hidden>
+      <h2>Instalar aplicativo</h2>
+      <img id="icone-app" src="./icones/icone-192.png" alt="" />
+      <ol>
+        <li><span>Toque em Compartilhar no navegador.</span></li>
+        <li><span>Escolha Adicionar à Tela de Início.</span></li>
+        <li><span>Toque em Adicionar. O jogo abre em tela cheia, até sem internet.</span></li>
+      </ol>
+      <button data-ir="inicio" class="leve">Voltar</button>
     </section>
 
     <section id="tela-online" hidden>
@@ -103,8 +138,11 @@
     </section>
 
     <section id="tela-lobby" hidden>
-      <h2>Sala de equipes</h2>
+      <div id="tv-convite" hidden><canvas id="tv-qr" aria-label="Código para entrar com o celular"></canvas><b>Aponte a câmera do celular</b><p>para entrar e jogar com ele</p></div>
+      <h2 id="lobby-titulo">Sala de equipes</h2>
       <p class="codigo"><b id="lobby-codigo"></b><button id="b-lobby-copiar">Copiar link do convite</button></p>
+      <label id="lobby-nome" hidden>Seu nome <input id="meu-nome" maxlength="14" autocomplete="nickname" /></label>
+      <div id="lobby-modos" class="segmentos" role="group" aria-label="Trocar de modo" hidden><button data-modo="curling"><b>Curling</b></button><button data-modo="velha"><b>Tic-Tac-Curling</b></button></div>
       <div id="lobby-times">
         <div class="lado" data-t="0"><h3>Vermelho <small></small></h3><ul></ul><button>Entrar neste time</button></div>
         <div class="lado" data-t="1"><h3>Azul <small></small></h3><ul></ul><button>Entrar neste time</button></div>
@@ -139,6 +177,7 @@
         <li><b>Tic-Tac-Curling:</b> cada pedra parada num círculo marca a casa. Três em linha vence.</li>
         <li><b>Replays:</b> no fim da partida, ou no menu dela, reveja as jogadas por outras câmeras e em câmera lenta, grave um vídeo e compartilhe.</li>
         <li><b>Equipes:</b> online, até 4 por time. No curling cada um lança suas pedras seguidas; no Tic-Tac-Curling a vez passa a cada pedra. Quem não lança varre.</li>
+        <li><b>Na TV:</b> abra o jogo no navegador da TV ou envie pelo Chromecast. Cada celular que ler o código vira um controle. No controle da TV, as setas miram e o OK lança.</li>
         <li><b>Boneco:</b> no Tic-Tac-Curling, se o rival está a uma casa de vencer, você pode lançar o próprio boneco no lugar da pedra, uma vez por partida. Ele derruba as duas primeiras pedras que tocar, até as suas. O rival defende varrendo quando ele chega perto: se encher a barra a tempo, só uma cai. Varrer cedo demais acaba com o fôlego.</li>
       </ul>
       <button data-ir="inicio" class="leve">Voltar</button>
@@ -150,6 +189,7 @@
     <p id="fim-texto"></p>
     <table class="ends"></table>
     <button id="b-revanche" class="forte">Revanche</button>
+    <button id="b-times" hidden>Trocar os times</button>
     <div id="rever" class="linha"><button id="b-melhores">Ver melhores jogadas</button><button id="b-escolher">Escolher jogada</button></div>
     <button id="b-sair">Voltar ao menu</button>
   </div>
